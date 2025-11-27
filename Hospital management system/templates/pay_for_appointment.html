@@ -1,0 +1,36 @@
+<!-- templates/pay_for_appointment.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Appointment Payment</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body style="text-align:center; font-family:sans-serif; margin-top:80px;">
+  <h2>Pay ₹{{ amount / 100 }} for Your Appointment</h2>
+  <button id="pay-btn">Pay Now</button>
+
+  <script>
+    const options = {
+      "key": "{{ razorpay_key }}",
+      "amount": "{{ amount }}",
+      "currency": "INR",
+      "name": "City Care Hospital",
+      "description": "Doctor Appointment Fee",
+      "order_id": "{{ order_id }}",
+      "handler": function (response) {
+        window.location.href = "/appointments/user/confirm_booking"
+          + "?appointment_id={{ appointment_id }}"
+          + "&payment_id=" + response.razorpay_payment_id;
+      },
+      "theme": {
+        "color": "#3F51B5"
+      }
+    };
+
+    const rzp = new Razorpay(options);
+    document.getElementById("pay-btn").onclick = function () {
+      rzp.open();
+    };
+  </script>
+</body>
+</html>
